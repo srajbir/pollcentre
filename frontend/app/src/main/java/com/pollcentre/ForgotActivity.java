@@ -1,0 +1,127 @@
+package com.pollcentre;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.widget.*;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.*;
+
+public class ForgotActivity extends AppCompatActivity {
+
+    EditText etEmail, etUsername, etNewPassword, etConfirmPassword;
+    Button btnResetPassword;
+    TextView tvLogin;
+
+    String s_url = main_url.main_url + "/forgot";
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // ✅ Clear form fields when returning to this activity
+        etEmail.setText("");
+        etUsername.setText("");
+        etNewPassword.setText("");
+        etConfirmPassword.setText("");
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_forgot);
+
+        etEmail = findViewById(R.id.etEmail);
+        etUsername = findViewById(R.id.etUsername);
+        etNewPassword = findViewById(R.id.etNewPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+        btnResetPassword = findViewById(R.id.btnResetPassword);
+        tvLogin = findViewById(R.id.tvLogin);
+
+        btnResetPassword.setOnClickListener(v -> resetPassword());
+        tvLogin.setOnClickListener(v -> finish()); // Go back to login
+    }
+
+    private void resetPassword() {
+        String email = etEmail.getText().toString().trim();
+        String username = etUsername.getText().toString().trim();
+        String newPassword = etNewPassword.getText().toString().trim();
+        String confirmPassword = etConfirmPassword.getText().toString().trim();
+
+        // 🔹 Basic validation
+        if (email.isEmpty() || username.isEmpty() || newPassword.isEmpty() || confirmPassword.isEmpty()) {
+            Toast.makeText(this, "All fields are required", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            Toast.makeText(this, "Invalid email address", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (newPassword.length() < 6) {
+            Toast.makeText(this, "Password must be at least 6 characters long", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!newPassword.equals(confirmPassword)) {
+            Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 🔹 Run network call in background
+        new Thread(() -> {
+            try {
+                URL url = new URL(s_url);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                conn.setDoOutput(true);
+
+                JSONObject json = new JSONObject();
+                json.put("email", email);
+                json.put("username", username);
+                json.put("new_password", newPassword);
+
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(json.toString().getBytes("UTF-8"));
+                }
+
+                int responseCode = conn.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                    StringBuilder response = new StringBuilder();
+                    String line;
+                    while ((line = in.readLine()) != null) response.append(line);
+                    in.close();
+
+                    JSONObject res = new JSONObject(response.toString());
+                    runOnUiThread(() -> handleResponse(res));
+                } else {
+                    runOnUiThread(() ->
+                            Toast.makeText(ForgotActivity.this, "Server error: " + responseCode, Toast.LENGTH_SHORT).show());
+                }
+                conn.disconnect();
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() ->
+                        Toast.makeText(ForgotActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+        }).start();
+    }
+
+    private void handleResponse(JSONObject res) {
+        try {
+            String status = res.getString("status");
+            String message = res.getString("message");
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+
+            if (status.equalsIgnoreCase("success")) {
+                finish(); // ✅ Return to login after success
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Invalid response", Toast.LENGTH_SHORT).show();
+        }
+    }
+}

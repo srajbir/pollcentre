@@ -1,0 +1,68 @@
+# ===========================================
+# Android & Gradle Build Files
+# ===========================================
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+gradle.properties
+gradlew
+gradlew.bat
+
+# ===========================================
+# IntelliJ / Android Studio IDE Files
+# ===========================================
+.idea/
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/tasks.xml
+.idea/misc.xml
+.idea/gradle.xml
+.idea/libraries/
+.idea/shelf/
+*.iml
+
+# ===========================================
+# Signing / Keystore Files
+# ===========================================
+*.jks
+*.keystore
+
+# ===========================================
+# Logs & Temporary Files
+# ===========================================
+*.log
+*.swp
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+# ===========================================
+# Build Outputs (Java / Web)
+# ===========================================
+target/
+out/
+classes/
+bin/
+*.class
+*.war
+*.ear
+
+# ===========================================
+# Environment & Config Files
+# ===========================================
+.env
+*.properties
+*.config
+*.json
+
+# ===========================================
+# Editors & Tools
+# ===========================================
+.vscode/
+nbproject/
+eclipse/
+

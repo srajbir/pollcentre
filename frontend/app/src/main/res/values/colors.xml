@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Brand Colors -->
+    <color name="colorPrimary">#1D3747</color>       <!-- Deep navy -->
+    <color name="colorPrimaryDark">#162B38</color>   <!-- Darker navy -->
+    <color name="colorAccent">#82D9C8</color>        <!-- Teal accent -->
+    <color name="colorBackground">#ECF0F1</color>    <!-- Light gray -->
+    <color name="colorTextPrimary">#34495E</color>   <!-- Slate text -->
+    <color name="colorButtonText">#FFFFFF</color>    <!-- White text -->
+
+</resources>
