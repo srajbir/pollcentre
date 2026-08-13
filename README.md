@@ -33,7 +33,7 @@ PollCentre is a full-stack polling and voting application with an Android fronte
 
 ### Setup:
 1. Open the `backend/` folder in **Eclipse** or **IntelliJ IDEA**.
-2. Configure a **MySQL** database and update credentials in `DBConnection.java`.
+2. Configure a **MySQL** database using `pollcentredb.sql` and update credentials in `DBConnection.java`.
 3. Deploy the project to **Apache Tomcat** (e.g., `http://localhost:8080/pollcentre/`).
 4. Test API endpoints using browser or Postman.
 
